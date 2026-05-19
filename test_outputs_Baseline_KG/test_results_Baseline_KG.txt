@@ -1,0 +1,46 @@
+
+==================================================
+  TEST EVALUATION RESULTS — Baseline_KG
+==================================================
+| Metric   |   Score |
+|----------|---------|
+| B1       |  0.1838 |
+| B2       |  0.0972 |
+| B3       |  0.061  |
+| B4       |  0.0398 |
+| METEOR   |  0.189  |
+| CIDEr    |  0.0703 |
+==================================================
+
+SAMPLE QUALITATIVE RESULTS:
+--------------------------------------------------
+Image: 2874984466_1aafec2c9f.jpg
+  Reference: A black and white dog is playing with a sheep in a field .
+  Generated: a black and white dog is running in the grass.
+  BLEU-1: 0.4692  BLEU-4: 0.2864  METEOR: 0.5727  CIDEr: 0.3195
+--------------------------------------------------
+Image: 519228867_2fd25e38d4.jpg
+  Reference: A girl sits and laughs while in a kiddie pool .
+  Generated: a little girl is jumping in the water.
+  BLEU-1: 0.2577  BLEU-4: 0.0259  METEOR: 0.1402  CIDEr: 0.0682
+--------------------------------------------------
+Image: 3163198309_bbfe504f0a.jpg
+  Reference: A skier coming over a snowy hill while people look on .
+  Generated: a man in a black and black and white dog is jumping in the water.
+  BLEU-1: 0.0667  BLEU-4: 0.0166  METEOR: 0.0813  CIDEr: 0.0208
+--------------------------------------------------
+Image: 2599444370_9e40103027.jpg
+  Reference: A black dog paddles behind a black cat in a body of water .
+  Generated: a black dog is running in the water.
+  BLEU-1: 0.2362  BLEU-4: 0.0476  METEOR: 0.1493  CIDEr: 0.1218
+--------------------------------------------------
+Image: 2344412916_9a5a9b1c82.jpg
+  Reference: A man on Rollerblades glides down a park path .
+  Generated: a man in a black and black and white dog is jumping in the background.
+  BLEU-1: 0.1333  BLEU-4: 0.0197  METEOR: 0.2434  CIDEr: 0.0500
+--------------------------------------------------
+Image: 3542771548_fcb8fa0cba.jpg
+  Reference: A horse and rider jumping a small fence .
+  Generated: a man in a black and white dog is jumping in a black and white shirt.
+  BLEU-1: 0.1875  BLEU-4: 0.0207  METEOR: 0.2062  CIDEr: 0.0833
+--------------------------------------------------

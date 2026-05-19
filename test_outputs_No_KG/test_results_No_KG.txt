@@ -1,0 +1,46 @@
+
+==================================================
+  TEST EVALUATION RESULTS — No_KG
+==================================================
+| Metric   |   Score |
+|----------|---------|
+| B1       |  0.1612 |
+| B2       |  0.0811 |
+| B3       |  0.0504 |
+| B4       |  0.0321 |
+| METEOR   |  0.1766 |
+| CIDEr    |  0.07   |
+==================================================
+
+SAMPLE QUALITATIVE RESULTS:
+--------------------------------------------------
+Image: 2874984466_1aafec2c9f.jpg
+  Reference: A black and white dog is playing with a sheep in a field .
+  Generated: a dog is running through a field.
+  BLEU-1: 0.2102  BLEU-4: 0.0358  METEOR: 0.3353  CIDEr: 0.0769
+--------------------------------------------------
+Image: 519228867_2fd25e38d4.jpg
+  Reference: A girl sits and laughs while in a kiddie pool .
+  Generated: a man in a blue shirt and a blue shirt and a girl in a blue shirt and a blue shirt and a girl in a blue shirt and a
+  BLEU-1: 0.1333  BLEU-4: 0.0244  METEOR: 0.1938  CIDEr: 0.1159
+--------------------------------------------------
+Image: 3163198309_bbfe504f0a.jpg
+  Reference: A skier coming over a snowy hill while people look on .
+  Generated: a man in a blue shirt is walking down a snowy mountain.
+  BLEU-1: 0.1667  BLEU-4: 0.0477  METEOR: 0.2130  CIDEr: 0.0644
+--------------------------------------------------
+Image: 2599444370_9e40103027.jpg
+  Reference: A black dog paddles behind a black cat in a body of water .
+  Generated: a black dog is in the water.
+  BLEU-1: 0.2102  BLEU-4: 0.0426  METEOR: 0.1504  CIDEr: 0.1218
+--------------------------------------------------
+Image: 2344412916_9a5a9b1c82.jpg
+  Reference: A man on Rollerblades glides down a park path .
+  Generated: a man in a blue shirt is walking down a street.
+  BLEU-1: 0.2727  BLEU-4: 0.0574  METEOR: 0.3125  CIDEr: 0.1028
+--------------------------------------------------
+Image: 3542771548_fcb8fa0cba.jpg
+  Reference: A horse and rider jumping a small fence .
+  Generated: a man in a blue shirt and a blue shirt is walking on a large white shirt and a large white dog.
+  BLEU-1: 0.0909  BLEU-4: 0.0143  METEOR: 0.1456  CIDEr: 0.0556
+--------------------------------------------------

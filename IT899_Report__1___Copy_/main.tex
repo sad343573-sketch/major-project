@@ -1,0 +1,879 @@
+%\documentclass[12pt]{article}
+\documentclass[12pt, a4paper, openright, twoside]{report}
+\usepackage{emptypage}
+\pagenumbering{gobble}
+\usepackage{natbib}
+\usepackage{makecell}
+\usepackage{float}
+%\usepackage{geometry}
+
+\usepackage{booktabs}
+
+% --- PREAMBLE: Add necessary packages ---
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{caption} % For better control over captions
+
+
+\usepackage{pdfpages}
+\usepackage{lscape}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    %filecolor=magenta,      
+    urlcolor=black,
+    breaklinks=false,
+   citecolor=black,
+}
+\usepackage[nottoc,notlof,notlot]{tocbibind} 
+\usepackage{framed}
+%\usepackage{svg}
+%\usepackage{amsmath}
+\usepackage{rotfloat}
+\usepackage{subfig}
+\usepackage{graphicx}
+\usepackage{caption} 
+\captionsetup[table]{skip=10pt}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+%\usepackage[center]{titlesec}
+\usepackage{verbatim}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{algorithm2e,setspace}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[english]{babel}
+%\usepackage[ruled,vlined]{algorithm2e}
+%\usepackage[noend]{algpseudocode}
+%\usepackage{array}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pbox}
+\usepackage{url}
+\usepackage{tkz-graph}
+%\usepackage{graphicx,subfigure}
+%\usepackage{vaucanson-g}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{fancyvrb}
+\usepackage{listings}
+\usepackage{ragged2e}
+\usepackage{slashbox}
+\makeatletter
+\def\BState{\State\hskip-\ALG@thistlm}
+\makeatother
+\usepackage{sectsty}
+\usepackage{comment}
+\usepackage{soul}
+\usepackage{array}
+\usepackage{chngcntr}
+\usepackage{cancel}
+\usepackage{multirow}
+%\usepackage{subfigure}
+\usepackage[toc,page]{appendix}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{afterpage}
+\usetikzlibrary{shapes,arrows}
+\graphicspath{ {images/} }
+%\topmargin -23 mm
+\providecommand{\keywords}[1]{\textbf{\textit{Keywords---}} #1}
+%\headheight 8pt
+%\oddsidemargin 0mm
+%\evensidemargin -5mm
+\textwidth 161mm
+\textheight 210mm
+\linespread{1}
+%\footskip = 60pt
+\usepackage{titlesec}
+\chapterfont{\centering}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+%\geometry{a4paper, portrait, margin=1in}
+\renewcommand{\baselinestretch}{1.3} 
+\titleformat{\chapter}[display]   
+{\normalfont\huge\bfseries\centering}{\chaptertitlename\ \thechapter}{10pt}{\Huge\centering}   
+\titlespacing*{\chapter}{0pt}{-50pt}{5pt}
+\usepackage{pdfpages}
+
+\usepackage[  
+ top    = 1.5in,
+  bottom = 1in,
+  left   = 1.5in,
+  right  = 1in, 
+  %headsep=5mm,%%% Example
+  %includeheadfoot%%%%%%%%%%%%%%%%%%%%%%%%%%
+  ]{geometry}
+%below code used for page bordering
+\iffalse
+\usepackage{pgf}
+\usepackage{pgfpages}
+%
+\pgfpagesdeclarelayout{boxed}
+{
+  \edef\pgfpageoptionborder{4pt}
+}
+{
+  \pgfpagesphysicalpageoptions
+  {%
+    logical pages=1,%
+  }
+  \pgfpageslogicalpageoptions{1}
+  {
+    border code=\pgfsetlinewidth{1.5pt}\pgfstroke,%
+    border shrink=\pgfpageoptionborder,%
+    resized width=.95\pgfphysicalwidth,%
+    resized height=.95\pgfphysicalheight,%
+    center=\pgfpoint{.5\pgfphysicalwidth}{.5\pgfphysicalheight}%
+  }%
+}
+\pgfpagesuselayout{boxed}
+\setlength{\parindent}{2cm}
+\usetikzlibrary{calc}
+\usepackage{eso-pic}
+\fi
+\begin{document}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+\thispagestyle{empty}
+%\begin{titlepage}
+\iffalse
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[overlay,remember picture]
+\draw[line width=4pt]
+    ($ (current page.north west) + (1cm,-1cm) $)
+    rectangle
+    ($ (current page.south east) + (-1cm,1cm) $);
+\draw[line width=1.5pt]
+    ($ (current page.north west) + (1.2cm,-1.2cm) $)
+    rectangle
+    ($ (current page.south east) + (-1.2cm,1.2cm) $);
+\end{tikzpicture}
+}
+\fi 
+
+
+
+\begin{center}
+Major Project-II Report on \\
+  % \textbf{Major Project-I Report on} \\
+ \null
+ \textbf{\large Improving Efficiency Image Captioning 
+by Using Attention Mechanism Combined 
+with Knowledge Graph}\\
+% \null
+\null
+% Thesis\\
+Submitted in partial fulfillment of the requirements for the degree of\\
+ \null
+ MASTER OF TECHNOLOGY\\
+in\\
+INFORMATION TECHNOLOGY\\
+ \null
+
+
+by \\
+\large{\textbf{ABHIJIT SAHOO}} \\
+{\textbf{(242IT001)}}\\ 
+%\textbf{M.Tech. (IT)}\\
+\vspace{2em}
+		\large{\textit{under the guidance of}} \\
+		\vspace{0.2em}
+		
+		\large{\textbf{Dr. DINESH NAIK}}\\
+		\vspace{1em}
+\begin{figure}[h] % b - bottom, t - top, h - here
+ \centering{
+\includegraphics[width=4cm, height=4cm]{NITKLogo.jpeg}
+ }
+\end{figure}
+
+DEPARTMENT OF INFORMATION TECHNOLOGY\\
+NATIONAL INSTITUTE OF TECHNOLOGY KARNATAKA\\
+SURATHKAL, MANGALORE - 575025
+
+February, 2026\\
+\end{center} 
+
+\clearpage
+\newpage 
+
+\ % The empty page
+
+\newpage
+\thispagestyle{empty}
+
+\begin{framed}
+\begin{center}
+\textbf{{\Large DECLARATION}}\\
+\end{center}
+\null
+I hereby \textit{declare} that the Report of the P.G. Major Project-II Work entitled ``Improving Efficiency Image Captioning by Using Attention Mechanism Combined with Knowledge Graph'', which is being submitted to National Institute of Technology Karnataka, Surathkal, in partial fulfillment of the requirements for the award of the Degree of Master of Technology in Information Technology in the Department of Information Technology, is a \textit{bonafide report of the work carried out by me.} The material contained in this report has not been submitted at any University or Institution for the award of any degree.\\ 
+\\
+\\
+\\
+\\
+\null \hfill ABHIJIT SAHOO (242IT001)\\
+\null \hfill Dept. of Information Technology\\
+\null \hfill NITK Surathkal, Mangalore\\
+\\
+Place: NITK, Surathkal 
+\\
+Date: 16 February, 2026
+\end{framed}
+\clearpage
+\newpage 
+
+\ % The empty page
+
+\newpage
+
+\begin{framed}
+\begin{center}
+\textbf{{\Large CERTIFICATE}} \\
+\end{center}
+\null
+This is to \textit{certify} that the P.G Major Project-II Work entitled ``Improving Efficiency Image Captioning by Using Attention Mechanism Combined 
+with Knowledge Graph'', submitted by ABHIJIT SAHOO (242IT001) as the record of the work carried out by him, is \textit{accepted as the P.G. Project Work report submission} in partial fulfillment of the requirement for the award of degree of Master of Technology in Information Technology in the Department of Information Technology, NITK Surathkal, India.
+\\
+\\
+\\
+\\
+\\
+\\
+
+\begin{center}
+    Dr. DINESH NAIK\\
+
+    (Signature of the guide with Date and Seal)\\
+%NITK Surathkal, Mangalore\hfill NITK Surathkal, Mangalore
+\null
+\null
+\null
+\null
+\null
+
+    Chairman - DPGC\\
+    (Signature with Date and Seal)
+\end{center}
+\end{framed}
+
+\thispagestyle{empty}
+
+
+\clearpage
+\newpage 
+
+\ % The empty page
+
+\newpage
+\thispagestyle{empty}
+\begin{center}
+\textbf{{\Large ACKNOWLEDGEMENT}}\\
+\end{center}
+\null
+I would sincerely like to thank Dr. DINESH NAIK for his unconditional and unbiased support during the whole session of study and development and for guiding me throughout the whole year. ..........
+\\
+\\
+\null \hfill ABHIJIT SAHOO
+\\
+\clearpage
+\cleardoublepage
+
+\begin{center}
+%\chapter*{Abstract}
+\textbf{{\Large ABSTRACT}}\\
+\end{center}
+Automatic image captioning is a significant challenge that combines computer vision and natural language processing. The aim is to create descriptions of visual content that sound natural. Traditional encoder-decoder models with attention mechanisms have had some success, but they often struggle to connect objects with the real-world knowledge people possess. This project seeks to address this problem by introducing a new method that improves the efficiency and accuracy of image captioning. It combines an attention mechanism with a knowledge graph that contains useful information.
+
+Our approach starts with a deep learning network that identifies and classifies objects in an image. The attention mechanism then focuses on the most important objects and their key relationships. This structured information helps create a knowledge graph specific to the image. To give the model real-world context and common sense reasoning, we include semantic data from ConceptNet, a large external knowledge base, into this graph. Finally, we merge insights from the visual data and the enhanced knowledge graph to produce a detailed caption.
+
+The system we propose aims to generate captions that are visually grounded, clear, and relevant to the context. We evaluate the effectiveness of this method using standard datasets like MS-COCO and Flickr30k, along with common metrics like BLEU to assess its performance. This work shows that combining structured knowledge with common sense reasoning results in more descriptive and human-like image captions.
+\hspace{1cm} 
+\null 
+\\
+\\
+%\keywords{Keyword1, keyword2, keyword3,...}
+
+\renewcommand*{\contentsname}{\MakeUppercase{Contents}}
+\renewcommand*{\listfigurename}{\MakeUppercase{List of Figures}}
+\renewcommand*{\listtablename}{\MakeUppercase{List of Tables}}
+\renewcommand{\bibname}{REFERENCES}
+\thispagestyle{}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\clearpage
+\addtocontents{toc}{\protect\thispagestyle{}}
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\clearpage
+\begingroup
+\let\clearpage\relax
+\null
+\null
+\null
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+\endgroup
+\cleardoublepage
+\newgeometry{top    = 1in,
+  bottom = 1in,
+  left   = 1.65in,
+  right  = 1in, }
+% \begin{center}
+\begin{center}
+
+\textbf{{\huge ABBREVIATIONS}}
+\addcontentsline{toc}{chapter}{ABBREVIATIONS}
+
+\input{acro.txt}
+\end{center}
+\null
+\restoregeometry
+
+\cleardoublepage
+\newgeometry{top    = 1.5in,
+  bottom = 1in,
+  left   = 1.65in,
+  right  = 1in, }
+% \textbf{{\huge ABBREVIATIONS}}
+% \addcontentsline{toc}{chapter}{ABBREVIATIONS}
+
+% \end{center}
+% \null
+% \restoregeometry
+
+% \cleardoublepage
+% \newgeometry{top    = 1.5in,
+%   bottom = 1in,
+%   left   = 1.65in,
+%   right  = 1in, }
+\chapter{Introduction}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section{Background and Motivation}
+\label{sec:background}
+It is an era of visual revolution. The immense expansion of the internet and digital cameras has revolutionized our communication, learning, and sharing of images. Billions of photographs are being sent to social networks, scientific databases, and commercial web sites each day. This creates a huge and disorganized set of human experiences and knowledge. In order to make this vast visual repository usable and available, we have to instruct machines in linking looking with comprehending. We have to translate the dense richness of pixels into organized human words. This objective compels computerized image captioning. Our primary mission is to build computer programs that can produce lucid and significant descriptions of an image, just like a human. Building this technology benefits society and technology immensely:
+
+\begin{itemize}
+    \item \textbf{Enhancing Accessibility:} The online world is bewildering to millions of visually impaired individuals. Automatic image captioning can explain pictures on the web, in documents, and in personal photograph collections. This enables them to become more independent and participate more actively on the internet.
+    \item \textbf{Shifting Information Retrieval:} Conventional image search engines rely on basic tags or context surrounding the image. Captioning provides a new means of searching for images. Customers can search for terms such as "a crowd of people celebrating at an outdoor picnic" and discover pertinent images, without regard to the original tags.
+    \item \textbf{Enhancing Human-AI Interaction:} Intelligent systems, such as autonomous vehicles or domestic robots, must be able to interpret the world and convey that interpretation in order to effectively collaborate with humans. A robot that is able to report, "I see a green bottle on the kitchen counter to your left" is far more useful than one which can't.
+\end{itemize}
+
+This ability to unlock value from visual information and build more helpful AI is the motivation for this project.
+
+\section{The Path to Semantic Comprehension}
+\label{sec:path_to_comprehension}
+It has taken time to create machines that can caption what they see. Early efforts at image captioning were based on template systems that recognized objects and plugged their names into predefined sentence templates. Although this was a good start, these approaches were inflexible and lacked the ability to deal with the almost limitless diversity of real-world scenes. The contemporary age of image captioning unfolded with the revolution of deep learning, which ushered in the expressive and versatile encoder-decoder framework. That architecture, borrowed from neural machine translation, is the foundation of nearly all modern systems. The operation comes in two phases:
+
+\begin{enumerate}
+    \item \textbf{Encoding the Picture:} A Convolutional Neural Network (CNN), which excels at recognizing pictures, serves as the system's "eye." It interprets the raw image pixels and condenses the visual information into a vector of numbers that is usually referred to as a "feature vector" or "context vector."
+    \item \textbf{Decoding to Language:} This feature vector is passed on to a Recurrent Neural Network (RNN), typically a Long Short-Term Memory (LSTM) network. The sequence handling capability of the RNN makes it the perfect "voice" of the system. It produces the caption word-by-word. The next word is selected based on the content of the image and the words already produced.
+\end{enumerate}
+
+One of the significant enhancements of this framework was the visual attention mechanism. Rather than being based on a single, fixed representation of the whole image, attention enables the decoder to look at the most useful areas of the image in generating each word. For instance, generating the word "dog," the model could focus on the region where the dog is sitting. This advance enhanced caption quality, generating descriptions that link more strongly to the visual descriptions of the scene.
+
+\newpage
+
+\section{Beyond Objects to Relationships}
+\label{sec:frontier}
+Even with these advances, even the highest-performing attention-based models frequently fail to deliver actual human-level understanding. They can locate objects within a scene but tend to miss the rich interactions, relationships, and context that provide a scene with its meaning. This is called the "semantic gap," or the gap between detecting objects and comprehending the narrative they comprise.
+
+This project resides at this research frontier. We want to provide captioning models with an enhanced ability to reason. We think that to explain a scene properly, a model should encode the relationships between the objects rather than the objects themselves. And it should be able to access shared knowledge that humans employ to create logical links. Our method is founded on the belief that incorporating structured knowledge via a knowledge graph is vital in bridging this semantic gap. By clearly showing the entities in an image and their relationships while enriching this representation with external knowledge, we aim to guide the captioning model toward producing descriptions that are visually accurate and meaningful.
+
+\section{Report Outline}
+\label{sec:outline}
+The remainder of this report outlines our exploration of knowledge-guided image captioning. Chapter 2 provides a comprehensive overview of the existing literature. Chapter 3 outlines the architecture and methodology of our new system. Chapter 4 gives the datasets, experimental design, and evaluation measures we adopted. Finally, Chapter 5 concludes with an overview of our results and suggests promising avenues for future research.
+
+
+\chapter{Literature Review}
+\label{literaturereview}
+\vspace{3em}
+
+The field of automatic image captioning has experienced a revolutionary change over the past decade, driven by advances in deep learning. The present work follows the development of the basic concepts and architectures, providing context and motivation for the knowledge-graph-based approach employed in this project.
+
+The modern foundation stone of image captioning is the encoder-decoder framework. Built in works like "Show and Tell: A neural image caption generator," this structure utilizes a Convolutional Neural Network (CNN) to encode an image as a fixed-dimensional vector and a Recurrent Neural Network (RNN) to reverse the vector into a sentence. Groundbreaking as it was, this approach treated the image as a unified whole, generally devoid of fine-grained information. The breakthrough solution was the visual attention mechanism that first appeared in "Show, attend and tell: Neural image caption generation with visual attention." This allowed the decoder to dynamically focus on different parts of the image as it output each word, which significantly improved the quality and relevance of the captions. The attention-based paradigm was the new standard.
+
+Subsequent research discovered that merely focusing on objects was insufficient; being aware of their inter-relations was the next crucial step. This led to heightened interest in structured visual representation. The paper "Exploring Visual Relationship for Image Captioning" [1] presented a GCN-LSTM design that specifically built separate semantic and spatial graphs over discovered objects, utilizing Graph Convolutional Networks (GCNs) in order to create "relation-aware" features. Similarly, "Auto-Encoding Scene Graphs for Image Captioning" [2] introduced the concept of a Scene Graph Auto-Encoder that learns a prior language from scene graph text-based representations to generate more natural captions. These works demonstrated that modeling graph-like structure of a scene explicitly is a robust way to improve semantic coherence.
+\newpage
+Because RNNs have problems dealing with long-range dependencies, researchers resorted to the Transformer architecture, which relies solely on self-attention. "Image captioning with transformer and knowledge graph" [3] utilized this powerful architecture and further enhanced it by making use of a knowledge graph to pre-enrich word embeddings. The Object Relation Transformer [4] modified the attention mechanism in order to represent explicitly the geometric (spatial) relations among objects, demonstrating that even in a Transformer, it matters to pay attention to relationships.
+
+As improving architectures pushed performance boundaries, yet another research project focused on the "semantic gap"—the model not having any commonsense knowledge. This is the field of utmost relevance for our project. "Improving Image Captioning by Leveraging Knowledge Graphs" [5] provided our initial proof-of-concept. They used known objects to query the ConceptNet knowledge base and used retrieved concepts to initialize the state of the captioning LSTM, showing that performance could be significantly improved using external knowledge.
+
+Our parent paper, "Improving Efficiency Image Captioning by Using Attention Mechanism Combined with Knowledge Graph," follows on from this philosophy directly and makes the case for a more complete model whereby an image-specific knowledge graph is built first and ConceptNet added as a supplement. More advanced approaches, including the study of Multi-modal Knowledge Graphs [6], have even paired visual objects with named entities from co-referenced news articles, tackling the more difficult entity-aware captioning problem.
+
+Finally, state-of-the-art is continuously extended by new architectural breakthroughs. The Meshed-Memory Transformer [7] learns an internal, a priori memory of object relationships rather than an external graph. The Attention on Attention (AoA) module [8] presents a second-order attention mechanism as a filter of relevance, further refining the flow of information through the model. The papers demonstrate that it requires innovation at each and every level of the architecture in order to propel the envelope of performance. A brief summary of the papers most relevant to the current discussion is given in Table 2.1.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Literature Survey for most suitable related works}
+\begin{tabular}{|>{\centering\arraybackslash}p{4cm}|p{5.5cm}|p{4.5cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{Authors/Publisher}} & \multicolumn{1}{c|}{\textbf{Methodology}} & \multicolumn{1}{c|}{\textbf{Observations}} \\
+\hline
+Tran, T. K., et al. [1], \newline Springer & 
+Builds a dynamic knowledge graph (KG) using attention, then enriches it with external commonsense knowledge from ConceptNet. &
+Directly targets the semantic gap by fusing image-specific relationships with general world knowledge for richer captions. \\
+\hline
+
+Zhang, Y., et al. [2], \newline Elsevier &
+Adopts the Transformer architecture and enriches the model's word embeddings with a vocabulary-based knowledge graph. &
+Shows the synergy between modern architectures (Transformers) and KGs, focusing on improving the language model's input. \\
+\hline
+
+Zhao, W., et al. [3], \newline IEEE &
+Constructs a Multi-modal Knowledge Graph (MKG) to link visual objects with named entities from an associated news article. &
+An advanced, specialized use of KGs for generating factually accurate captions that require external textual context. \\
+\hline
+
+Yang, X., et al. [4], \newline IEEE &
+Proposes a Scene Graph Auto-Encoder (SGAE) trained on text to learn a "language inductive bias," which is then used as a prior. &
+A novel approach that improves the language generation component, resulting in more human-like and well-structured captions. \\
+\hline
+
+Wang, J., et al. [5], \newline Elsevier &
+Uses a Graph Neural Network (GNN) to implicitly learn relationships between image regions; adds a context-aware attention with memory. &
+Improves the model's core components, offering a powerful alternative to explicit graph construction for relational reasoning. \\
+\hline
+
+Herdade, S., et al. [6], \newline NeurIPS &
+Introduces the Object Relation Transformer, which encodes the geometric (spatial) relationships between objects into the attention mechanism. &
+Highlights the importance of spatial reasoning, leading to captions with more accurate prepositions and verbs describing object layout. \\
+\hline
+
+Zhong, Y., et al. [7], \newline arXiv &
+Decomposes a full scene graph into meaningful sub-graphs, with each sub-graph being decoded into a separate, focused sentence. &
+Shifts the goal from a single best caption to a diverse set of descriptions, demonstrating a hierarchical understanding of a scene. \\
+\hline
+\end{tabular}
+\label{littab}
+\end{table}
+
+\section{Outcome of Literature Review}
+The literature review appears to have a strongly evident and uniform research direction. The field has undergone a progression from the discovery of things (CNNs) to discovering the context and interplay among objects of interest (Attention) to that of their interplay and context. It is a common opinion that vanilla deep learning models, although highly proficient, are in a semantic vacuum. The most significant recent advances in caption quality are from models that explicitly bridge this "semantic gap." Two prominent strategies are: 1) employing structured representations like Scene Graphs or Knowledge Graphs to represent relation, and 2) using external common sense knowledge drawn from vast databases like ConceptNet. Our base paper's approach stands firmly at the intersection of these two cutting-edge trends and is therefore a highly promising and practicable approach.
+
+
+\section{Problem Statement}
+%Conventional attention-based encoder-decoder architectures for image %captioning generate captions primarily relying on statistical correlations %learned between visual and text features. This leads to several notable %shortcomings:
+%\begin{itemize}
+%    \item \textbf{Semantic Poverty:} The models produce high-level and %abstract descriptions (e.g., "a person on a street with a vehicle") %because they fail to extract the specific, semantic relationships %between objects (e.g., "a man is repairing a car").
+%    \item \textbf{Lack of Commonsense:} The captions lack human-like common %sense very often. A model can describe a child standing next to a cake %with candles but won't be able to infer the context of a "birthday %party" in the absence of world knowledge.
+%    \item \textbf{Inaccuracy:} In the absence of any structured %interpretation of the scene, the attention mechanism can get diverted %by visually prominent but contextually insignificant objects and cause %factual errors in the generated caption.
+%\end{itemize}
+%\null
+%So, t
+The primary problem is that legacy models are incapable of performing deep semantic reasoning, resulting in too superficial captions with an insufficient human-level descriptive depth.
+
+\section{Objectives}
+
+In an attempt to solve the problem statement, this project will aim for the following unique objectives:
+\begin{enumerate}
+    \item To create an end-to-end image captioning pipeline made up of an attention mechanism combined with a dynamic, image-conditioned knowledge graph in a bid to model object relationships explicitly.
+    \item To successfully integrate the ConceptNet commonsense knowledge base into the pipeline to enrich the image-specific graph with external commonsense knowledge and thereby fill the semantic gap.
+    \item To train and evaluate the proposed model on typical benchmark datasets (e.g., MS-COCO, Flickr30k) with typical metrics (e.g., BLEU, CIDEr) to provide quantitative evaluations of its performance.
+    \item In order to carry out a qualitative analysis of the generated captions in order to demonstrate the tangible advantages of added descriptive detail, semantic correctness, and commonsense reasoning over baseline models.
+\end{enumerate}
+
+\section{Summary}
+The chapter has traced the evolution of image captioning and emphasized the shift from object recognition to relational and commonsense reasoning. Literature survey confirms that one of the research frontiers is the use of structured knowledge. This has led to suggesting an exact problem statement around the semantic restrictions of current models. The established goals provide a concrete framework for the integration and evaluation of a solution based on the mutual synergy of enhanced knowledge graphs and attention mechanisms.
+
+\chapter{Methodology}
+\label{methodology}
+
+% --- Figure with Image ---
+\begin{figure}[H] % Requires the 'float' and 'graphicx' packages
+    \centering
+    \includegraphics[width=1\textwidth]{drawio.png}
+    \caption{The proposed architecture of the Semantic Knowledge Graph Captioner.}
+    \label{fig:architecture}
+\end{figure}
+
+The proposed image captioning framework uses a region-aware cross-modal Transformer architecture to integrate contextualized linguistic embeddings with object-level visual representations. Unlike traditional encoder-decoder models that rely solely on global image features, the proposed method grounds each generated word in relevant visual evidence by using detected object regions and cross-modal attention. The overall pipeline of the system is depicted in Fig.~\ref{fig:architecture}.
+
+The architecture consists of four main stages: Autoregressive Caption Generation with a Transformer Decoder, Cross-Modal Multi-Head Attention Fusion, Textual Embedding through Pre-trained Language Modeling, and Region-Level Visual Feature Extraction.
+
+\section{Region-Level Visual Feature Extraction}
+
+Given an input image $I \in \mathbb{R}^{3 \times 224 \times 224}$, the first stage extracts object-centric visual representations. A pre-trained YOLOv5 detector is employed to identify salient objects and their corresponding bounding boxes.
+
+For each detected object, a feature vector is extracted through region pooling, producing a set of region embeddings:
+
+\[
+R = \{r_1, r_2, \dots, r_N\}, \quad r_i \in \mathbb{R}^{D}
+\]
+
+where $N$ denotes the number of detected objects and $D$ represents the visual feature dimensionality. The complete region feature matrix is therefore:
+
+\[
+R \in \mathbb{R}^{N \times D}
+\]
+
+These region embeddings preserve spatially localized object information, enabling fine-grained grounding during caption generation.
+
+\section{Textual Representation via BERT}
+
+Let the ground truth caption be represented as a sequence of tokens:
+
+\[
+C = \{w_1, w_2, \dots, w_T\}
+\]
+
+The caption is tokenized using a BERT tokenizer, which appends special tokens and applies padding to a fixed maximum length. The tokenized sequence is passed through a pre-trained BERT encoder to obtain contextualized embeddings:
+
+\[
+T = \text{BERT}(C)
+\]
+
+where
+
+\[
+T \in \mathbb{R}^{T \times 768}
+\]
+
+Each token embedding encodes bidirectional linguistic context, providing rich semantic representations that are later grounded with visual information.
+
+\section{Cross-Modal Multi-Head Attention Fusion}
+
+The core component of the architecture is a cross-modal fusion module implemented using multi-head attention. In this stage, textual embeddings serve as queries, while region features act as keys and values.
+
+Formally, linear projections are applied:
+
+\[
+Q = T W_Q, \quad
+K = R W_K, \quad
+V = R W_V
+\]
+
+The cross-modal attention operation is defined as:
+
+\[
+\text{Attention}(Q, K, V) =
+\text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+\]
+
+Multi-head attention computes this operation across $h$ parallel subspaces:
+
+\[
+\text{MHA}(Q,K,V) = \text{Concat}(head_1,\dots,head_h)W^O
+\]
+
+The resulting fused representation is:
+
+\[
+F \in \mathbb{R}^{T \times 768}
+\]
+
+This fused tensor encodes language tokens grounded in object-level visual evidence, allowing each word representation to attend selectively to relevant image regions.
+
+\section{Transformer Decoder}
+
+The decoder is implemented as a Transformer-based autoregressive language model. During training, teacher forcing is applied by shifting the ground-truth tokens to the right.
+
+Each decoder layer consists of:
+
+\begin{itemize}
+    \item Masked self-attention (prevents access to future tokens),
+    \item Cross-attention over fused visual-text representations $F$,
+    \item Position-wise feed-forward network.
+\end{itemize}
+
+Masked self-attention ensures autoregressive behavior:
+
+\[
+P(y_1, \dots, y_T | I)
+=
+\prod_{t=1}^{T}
+P(y_t | y_{<t}, I)
+\]
+
+At each timestep, the decoder produces hidden states that are projected to the vocabulary space:
+
+\[
+\text{Logits} \in \mathbb{R}^{T \times V}
+\]
+
+where $V$ is the vocabulary size (30,522 in our implementation). A softmax layer converts logits into probability distributions over the vocabulary.
+
+\section{Training Objective}
+
+The model is optimized using cross-entropy loss between predicted and ground-truth tokens:
+
+\[
+\mathcal{L}
+=
+- \sum_{t=1}^{T}
+\log P(y_t | y_{<t}, I)
+\]
+
+Backpropagation updates the fusion module and decoder parameters, while optionally fine-tuning the language encoder.
+
+\section{Inference Procedure}
+
+During inference, captions are generated autoregressively. Starting from the special start token, the model predicts one token at a time:
+
+\begin{enumerate}
+    \item Encode current partial caption using BERT.
+    \item Fuse textual embeddings with region features.
+    \item Decode next token.
+    \item Append predicted token.
+    \item Repeat until end token is produced.
+\end{enumerate}
+
+This iterative process ensures consistency between training and inference computation graphs.
+
+\section{Evaluation Metrics}
+
+Model performance is evaluated using BLEU scores, which measure n-gram overlap between generated captions and ground-truth references:
+
+\[
+\text{BLEU} = BP \cdot \exp\left( \sum_{n=1}^{N} w_n \log p_n \right)
+\]
+
+where $BP$ is the brevity penalty and $p_n$ represents modified n-gram precision. BLEU-1 through BLEU-4 are reported to assess lexical and structural alignment.
+\section{Summary}
+
+The proposed method implements a region-aware Transformer-based image captioning framework that integrates object-level visual features with contextualized language representations. Region embeddings extracted using YOLOv5 provide localized visual information, while BERT generates semantically rich token embeddings. A cross-modal multi-head attention module fuses textual queries with visual region keys and values, producing grounded representations that condition caption generation. A Transformer decoder then generates captions autoregressively using masked self-attention and cross-attention mechanisms. This unified architecture enables effective alignment between visual content and generated language.
+
+
+
+\chapter{Work Done}
+\label{workdone}
+\begin{justifying}
+This chapter presents the implementation and experimental evaluation of the proposed region-aware cross-modal Transformer-based image captioning framework described in Chapter 3. The objective of this work was to design and train an end-to-end architecture that integrates object-level visual representations with contextualized language embeddings through multi-head attention fusion.
+
+Unlike conventional encoder-decoder captioning models that rely solely on global image features, the implemented system explicitly extracts region-level object representations and grounds textual tokens in these visual regions during generation. The implementation covers dataset preparation, feature extraction, fusion modeling, training, and evaluation.
+
+This chapter details the experimental setup, training procedure, quantitative results, and qualitative analysis of the generated captions.
+
+\end{justifying}
+\section{Experimental Setup}
+\label{sec:experimental_setup}
+
+A comprehensive experimental setup was designed to evaluate the effectiveness of the proposed cross-modal captioning model. This section describes the dataset, preprocessing strategy, evaluation metrics, and implementation details.
+
+\subsection{Dataset}
+
+The Flickr8k dataset was selected for model training and evaluation. This dataset consists of 8,000 natural images, each paired with five human-annotated captions describing the scene content. The dataset is widely used in captioning research due to its balanced size and diverse range of everyday scenarios involving people, objects, and interactions.
+
+The dataset was divided into training and validation subsets following standard splits. Each caption was tokenized using a BERT tokenizer and padded to a fixed maximum sequence length determined through empirical analysis.
+
+\newpage
+
+A preliminary statistical analysis of caption lengths was conducted. The distribution revealed that the majority of captions fall within the range of 8–15 words, with very few exceeding 20 words. Based on this observation, a fixed maximum sequence length was selected to ensure computational stability while preserving descriptive completeness. Padding and attention masks were applied to enable efficient batch processing.
+
+\subsection{Evaluation Metrics}
+The performance of our model was quantitatively assessed using the common and standardized automatic evaluation metrics prevalent in image captioning research. These metrics function by comparing a machine-generated caption (candidate) against a set of human-written reference captions.
+
+\begin{itemize}
+    \item \textbf{BLEU(Bilingual Evaluation Understudy):} A precision-based metric that measures the n-gram overlap between candidate and the reference captions. We report BLEU-1 through BLEU-4 scores, providing insight into word-level as well as phrase-level accuracy.
+    \item \textbf{METEOR (Metric for Evaluation of Translation with Explicit ORdering) :} An advanced metric based on the harmonic mean of the unigram precision and recall, with an explicit penalty for incorrect word order. METEOR also incorporates stemming and synonymy matching, offering a more flexible assessment than pure n-gram overlap.
+    \item \textbf{CIDEr(Consensus-based Image Description Evaluation):} A metric specifically designed for image captioning. It performs a TF-IDF weighting for each n-gram, where more informative words are weighted more heavily, and measures the consensus or similarity between the candidate and the set of reference captions. Higher CIDEr scores generally correlate well with human judgment of caption quality.
+\end{itemize}
+
+\subsection{Baseline Model}
+To empirically demonstrate the novelty and improvement offered by proposed KGR model, its output is directly compared with a very powerful and widely recognized baseline:
+
+\begin{itemize}
+    \item \textbf{BLIP (blip-image-captioning-base) :} This is a standard, pre-trained image captioning model from Salesforce. Inference is performed using the default mode of the BLIP model, which generates a caption solely based on the input image as a prompt. This comparison is critical for isolating the specific improvements gained from our spatio-semantic knowledge graph refinement pipeline.
+\end{itemize}
+
+\subsection{Implementation Details}
+
+The entire architecture was implemented in Python using the PyTorch framework. Experiments were conducted on a GPU-enabled environment with NVIDIA T4 acceleration to facilitate efficient training of transformer-based components.
+
+The implemented system consists of four primary modules:
+
+\begin{itemize}
+    \item \textbf{Region-Level Visual Feature Extraction:} A pre-trained YOLOv5 detector was used to extract object bounding boxes and corresponding region embeddings from each image. These region-level features preserve localized spatial and semantic information.
+    
+    \item \textbf{Text Encoder:} A pre-trained BERT encoder was used to convert tokenized captions into contextualized embeddings of dimension 768. These embeddings capture bidirectional semantic relationships between words.
+    
+    \item \textbf{Cross-Modal Fusion Module:} A custom multi-head attention layer was implemented to fuse textual queries with visual region keys and values. This module produces grounded token representations conditioned on detected objects.
+    
+    \item \textbf{Transformer Decoder:} A Transformer-based decoder was implemented to generate captions autoregressively. Each decoder layer includes masked self-attention, cross-attention over fused features, and feed-forward networks.
+\end{itemize}
+
+The vocabulary size used was 30,522 tokens, corresponding to the BERT tokenizer vocabulary. During training, captions were shifted right to apply teacher forcing. Cross-entropy loss was used as the optimization objective, and the model was trained for five epochs. Mixed precision training was employed to improve computational efficiency and reduce memory overhead.
+
+\section{Results and Discussion}
+\label{sec:results_discussion}
+\begin{justifying}
+This chapter presents the experimental results from the implementation of the foundational encoder-decoder attention model. This model serves as a critical baseline to quantitatively and qualitatively assess the performance of standard attention mechanisms.
+
+
+Furthermore, the findings from this baseline are instrumental in contextualizing the necessity and design of the proposed Knowledge Graph Refinement (KGR) model, which aims to address identified limitations.
+
+
+Accordingly, the analysis below is arranged into three parts: the preliminary analysis of the dataset's characteristics, a quantitative review of the model's training performance, and a qualitative discussion of the generated captions.
+
+\subsection{Dataset Analysis}
+Before training, an analysis of the characteristics of captions in the Flickr8k dataset was done in order to establish several key hyperparameters. The main goal was to understand the target length and complexity of the descriptions the model would need to generate.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figure2.png} % This is your histogram image
+    \caption{Histogram of caption lengths in the Flickr8k dataset.}
+    \label{fig:4.1}
+\end{figure}
+
+Figure \ref{fig:4.1} shows the histogram of all caption lengths in the training set. The distribution has a strong peak, with the overwhelming majority of human annotated captions containing between 8 to 15 words.
+This confirms that the ground truth data consists of concise, descriptive sentences.
+
+
+This finding is important because it helps in confirming the suitability of the dataset for an encoder-decoder architecture and motivates the choice of a maximum sequence length parameter (e.g., 34-40 words) for padding all the caption sequences for uniform input tensors for batch processing.
+The presence of a clear peak also suggests that the model's vocabulary and attention mechanisms will primarily be trained to focus on core entities and actions rather than extended descriptive clauses. Furthermore, understanding this natural length distribution is critical for preventing issues like overly brief or excessively long generated captions, guiding the design of decoding strategies to produce outputs aligned with human expectations for image descriptions.
+
+\subsection{Model Training and Quantitative Performance}
+
+We trained the base attention model for 8 epochs, balancing performance with computational efficiency. The learning progress of the model was tracked by plotting the training and validation loss at the end of each epoch, as shown in Figure \ref{fig:4.2}.
+As shown in Figure \ref{fig:4.2}, the Training Loss (in red) undergoes a sharp and consistently decreasing from a high starting value, which means that the model has been successfully learning the patterns, while optimizing internal parameters against training data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figure3.png} % This is your loss curve image
+    \caption{Training and Validation Loss curves.}
+    \label{fig:4.2}
+\end{figure}
+
+At the same time, the brown line, Validation Loss, decreases sharply during the first epochs, showing that the model was generalizing its learned knowledge effectively to unseen data. The validation loss starts to plateau at around epoch 3 onward and stays constant afterward, which indicates that the model has reached its best performance on this dataset. The lack of a marked difference between the two curves confirms that the model is not severely overfitting while showing a good learning curve.
+
+\subsection{Qualitative Analysis and Discussion}
+Quantitative metrics, such as loss curves, indicate whether the model learned anything, but a qualitative analysis is required in order to evaluate what it learned in terms of descriptive capability. Figure \ref{fig:4.3} shows some of the captions generated by the trained model for different test images, comparing the outputs of simple Greedy Search and a more complex Beam Search decoding strategy.
+
+
+Upon visual inspection of the generated captions alongside their respective source images, it becomes evident that the baseline attention model demonstrates a foundational capacity for image understanding. However, this qualitative examination also critically exposes areas where the model's semantic comprehension falters, particularly in inferring nuanced relationships or providing granular detail that is crucial for truly human-like descriptions.
+
+Qualitative inspection of generated captions reveals that the model successfully identifies primary objects and dominant actions in many cases. The region-aware design enables stronger grounding compared to models that rely solely on global features. In several examples, captions correctly describe the central subject and activity, demonstrating that cross-modal attention effectively links tokens with relevant object regions. However, certain captions remain generic or overly concise, particularly in complex scenes containing multiple interacting entities.
+
+These observations suggest that while cross-modal grounding improves visual alignment, additional fine-tuning or extended training could further enhance descriptive richness and contextual inference.
+
+\newpage
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figure4.png} % This is your qualitative results image
+    \caption{Example shows an image, two generated captions, and their scores.}
+    \label{fig:4.3}
+\end{figure}
+
+The qualitative results, represented in Figure \ref{fig:4.3}, are very promising and highlight both the strengths and the inherent limitations of standard attention mechanism model:
+
+\begin{itemize}
+    \item \textbf{Strong Visual Grounding:} For most examples, the model correctly identifies the main participants and actions. For example, captions such as “a young boy jumps into the pool” or “a soccer player kicks a soccer ball in the air” accurately describe the main visual content. It confirms the effectiveness of the visual attention mechanism that has enabled the decoder to focus on relevant image regions when generating the words.
+
+    \item \textbf{Impact of Decoding Strategy:} The comparison of Beam Search and Greedy Search confirms that the decoding strategy significantly affects quality. Beam Search consistently produces slightly more fluent as well as semantically richer captions (e.g., "a man is performing a trick on a ramp” by Beam Search vs. "a man in a red shirt is riding a jump" by Greedy Search), which is usually reflected in its higher BLEU-1 as well as BLEU-2 scores. This reflects its strength in exploring a wider range of possible word sequences.
+
+    \item \textbf{Evidence of the "Semantic Gap" and "Semantic Poverty":} While factually correct in the description of the visible elements, the captions also often remain generic and lack deeper semantic understanding or contextual inference. For example, "a man in a white shirt is standing on a bench” is accurate, yet it has no insight into the man's purpose or the environment's context beyond the literal view. This aligns directly with the project's core problem statement regarding "Semantic Poverty" and the "Lack of Commonsense".
+
+    \item \textbf{Justification for KGC:} This qualitative baseline strongly motivates the need for the proposed Spatio-Semantic Knowledge Graph (SS-KGC) methodology. The limitations in the output of the baseline model served as clear grounds for the main objectives of the project: to enrich this visual-only model by integrating external commonsense knowledge from ConceptNet and explicit spatial relationships, thereby moving from simple surface-level descriptions to a more profound semantic understanding and enriched caption generation.
+\end{itemize}
+
+\end{justifying}
+
+\newpage
+\section{Summary}
+\label{sec:summary}
+\begin{justifying}
+
+This chapter detailed the implementation and empirical evaluation of a region-aware cross-modal Transformer-based image captioning system. The model   integrates object-level visual representations extracted via YOLOv5 with the contextualized linguistic embeddings from BERT. A multi-head cross-modal attention module fuses these modalities, and a Transformer decoder generates captions autoregressively.
+
+Experimental results demonstrate successful learning behavior, as reflected by decreasing training loss and measurable BLEU performance. Qualitative evaluation confirms improved visual grounding through region-level attention, though further optimization may enhance semantic depth and fluency.
+
+Overall, this work establishes a technically robust multimodal captioning framework and provides a solid foundation for subsequent refinement and the performance enhancement.
+\end{justifying}
+
+%\null
+%The project demonstrated that while traditional models provide strong visual %descriptions, integrating external knowledge, particularly explicit object %detections, is crucial for fostering deeper semantic comprehension and %generating truly enriched image captions. This work lays the groundwork for %future advancements in spatio-semantic reasoning within image captioning %ystems.
+
+
+\chapter{Conclusions and Future Work}
+\label{conclusion_chapter}
+\begin{justifying}
+
+\section{Conclusions}
+
+This research investigated the problem of generating semantically meaningful and contextually coherent image captions, moving beyond surface-level visual descriptions toward richer multimodal understanding. Two fundamentally different methodological paradigms were implemented and evaluated on the Flickr8k dataset in order to obtain both theoretical insight and the practical performance analysis.
+
+The first part of the study focused on a classical encoder–decoder framework augmented with a visual attention mechanism. The model was implemented and trained from scratch, thereby providing full control over architectural design, training dynamics, and evaluation. The attention mechanism enabled the decoder to dynamically weight spatial regions of the encoded image features at each time step, allowing the model to selectively focus on salient areas while generating individual words. Empirical analysis demonstrated stable convergence behaviour, with decreasing training loss and reasonable validation performance. The generated captions were generally factually aligned with dominant objects and primary actions present in the scene.
+
+Despite these strengths, qualitative inspection revealed a recurring limitation: captions, although visually accurate, often lacked inferential depth and contextual richness. The model primarily described observable entities but rarely conveyed implicit relationships, fine-grained contextual cues, or higher-level semantic associations. This observation highlights the well-known “semantic gap” in purely vision-driven captioning models, where visual feature extraction alone may not sufficiently encode deeper relational and contextual knowledge.
+
+To address this limitation, a hybrid pipeline was developed by integrating large-scale pre-trained vision–language and object detection models. Specifically, a BLIP-2–based captioning backbone was combined with YOLOv5n object detection to explicitly ground generated descriptions in detected entities. The pre-trained vision–language model contributed fluent and context-aware initial captions through its extensive multimodal pre-training, while the object detector provided structured, localized object information acting as factual anchors. A refinement mechanism was then introduced to reconcile these two sources of information, ensuring that detected objects were consistently represented in the final caption output.
+
+This hybrid strategy demonstrated the advantages of leveraging large-scale pre-trained models for multimodal reasoning while retaining interpretability through explicit object grounding. Compared to training a model from scratch, the hybrid approach reduced training complexity and benefited from prior knowledge encoded in large transformer-based architectures. The comparative analysis between the two paradigms revealed an important trade-off: attention-based encoder–decoder models offer deeper insight into learning dynamics and architectural control, whereas hybrid pipelines capitalize on extensive pre-training to achieve stronger contextual fluency and robustness with significantly reduced optimization effort.
+
+Overall, this study establishes that enriching image captioning systems with structured object-level information substantially improves semantic grounding. While attention mechanisms enhance spatial focus, integrating explicit detection signals and large-scale multimodal knowledge provides a more promising direction for generating captions that are not only descriptive but contextually informed.
+
+\section{Future Work}
+
+Although the proposed methodologies provide meaningful progress toward semantically enriched captioning, several research directions remain open and offer significant opportunities for advancement.
+
+One important direction involves improving the integration mechanism between object detections and generated text. Rather than relying on rule-based refinement strategies, future work could explore trainable fusion modules or lightweight language refinement networks capable of seamlessly incorporating detected entities into grammatically coherent and contextually natural sentences. Such approaches may involve fine-tuning compact transformer-based language models conditioned explicitly on detection outputs.
+
+Another promising extension concerns the incorporation of spatial and relational reasoning. While object detection provides categorical and localization information, deeper understanding requires modeling relationships such as relative position, interaction, and containment. Exploiting bounding box geometry to derive spatial predicates and embedding these relationships within the caption generation process could significantly enhance descriptive precision and relational coherence.
+
+The integration of external commonsense knowledge also represents a compelling avenue for future exploration. Knowledge graphs such as ConceptNet may provide non-visual associations and background reasoning that allow captions to transcend literal descriptions. Embedding-based reasoning modules or graph-aware transformers could be incorporated to infer contextual attributes that are not directly observable but semantically implied.
+
+Evaluation methodology may likewise be expanded. Although BLEU provides useful n-gram overlap measurements, it does not fully capture semantic adequacy or contextual richness. Future investigations should incorporate metrics such as CIDEr and SPICE, along with structured human evaluation protocols assessing fluency, grounding accuracy, and semantic completeness.
+
+Finally, efficiency and scalability considerations remain important for practical deployment. Model compression techniques, quantization strategies, or knowledge distillation could be explored to enable real-time inference on resource-constrained devices. Extending evaluation to larger and more diverse datasets such as MS-COCO or Flickr30k would further validate robustness and generalization capabilities across varying scene complexity and linguistic diversity.
+
+In summary, advancing image captioning toward deeper semantic understanding requires tighter integration between vision, language, structured knowledge, and relational reasoning. The findings of this work suggest that hybrid multimodal architectures, when carefully designed and grounded, provide a strong foundation for achieving this objective.
+
+\end{justifying}
+
+
+
+% \bibliographystyle{agsm}
+% \bibliography{references.bib}
+\newpage
+
+\begin{thebibliography}{9}
+
+\bibitem{1}
+Yao, Ting, Yingwei Pan, Yehao Li, and Tao Mei. “Exploring Visual Relationship for Image Captioning.” \emph{Proceedings of the European Conference on Computer Vision (ECCV)}, 2018.
+
+\bibitem{2}
+Yang, Xu, Kaihua Tang, Hanwang Zhang, and Jianfei Cai. “Auto-Encoding Scene Graphs for Image Captioning.” \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2019.
+
+\bibitem{3}
+Zhang, Yu, Xinyu Shi, Siya Mi, and Xu Yang. “Image captioning with transformer and knowledge graph.” \emph{Pattern Recognition Letters}, 2021.
+
+\bibitem{4}
+Herdade, Simao, Armin Kappeler, Kofi Boakye, and Joao Soares. “Image Captioning: Transforming Objects into Words.” \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
+
+\bibitem{5}
+Zhou, Yimin, Yiwei Sun, and Vasant Honavar. “Improving Image Captioning by Leveraging Knowledge Graphs.” \emph{arXiv preprint arXiv:1901.08942}, 2019.
+
+\bibitem{6}
+Zhao, Wentian, Yao Hu, Heda Wang, Xinxiao Wu, and Jiebo Luo. “Boosting Entity-aware Image Captioning with Multi-modal Knowledge Graph.” \emph{IEEE Transactions on Multimedia}, 2023.
+
+\bibitem{7}
+Cornia, Marcella, Matteo Stefanini, Lorenzo Baraldi, and Rita Cucchiara. “Meshed-Memory Transformer for Image Captioning.” \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2020.
+
+\bibitem{8}
+Huang, Lun, Wenmin Wang, Jie Chen, and Xiao-Yong Wei. “Attention on Attention for Image Captioning.” \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}, 2019.
+
+\bibitem{9}
+Tran, Tam Khoi, Nguyen Thi Uyen Nhi, Thanh Manh Le, and Nguyen Thi Dinh. “Improving Efficiency Image Captioning by Using Attention Mechanism Combined with Knowledge Graph.” \emph{Good Practices and New Perspectives in Information Systems and Technologies}, 2024.
+
+% \bibitem{4}
+% Chen, Ming and A. Patel. “Deep Reinforcement Learning for Autonomous Driving.” \emph{Conference on Computer Vision and Pattern Recognition (CVPR)}, 2021.
+
+% \bibitem{5}
+% Williams, Sarah and Derek Owen. “An Investigation into Neural Networks for Protein Folding Simulations.” \emph{Journal of Computational Biology}, 2018.
+
+\end{thebibliography}
+
+\clearpage
+
+
+\end{document}

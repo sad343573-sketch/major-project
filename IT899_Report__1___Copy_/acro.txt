@@ -1,0 +1,32 @@
+﻿\vspace{\baselineskip}
+
+\begin{table}[hbtp]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{0.2\textwidth} p{0.8\textwidth}}
+% API & Application programming Interface\\
+% DRL & Deep Reinforcement Learning \\
+% IoMT & Internet of Medical Things\\
+% ML & Machine Learning \\
+% NCD & Non-Communicable Disease\\
+AoA & Attention on Attention \\
+CNN & Convolutional Neural Network \\
+DL & Deep Learning \\ % Added as per your format example
+DS & Data Science \\ % Added as per your format example
+GAT & Graph Attention Network \\
+GCN & Graph Convolutional Network \\
+GNN & Graph Neural Network \\
+GRU & Gated Recurrent Unit \\
+KG & Knowledge Graph \\
+LSTM & Long Short-Term Memory \\
+ML & Machine Learning \\ % Added as per your format example
+MKG & Multi-modal Knowledge Graph \\
+RNN & Recurrent Neural Network \\
+SGAE & Scene Graph Auto-Encoder \\
+SS-KG & Spatio-Semantic Knowledge Graph \\
+SS-KGC & Spatio-Semantic Knowledge Graph Captioner \\
+YOLOv5 & You Only Look Once, version 5 \\
+
+
+ 
+\end{tabular}
+\end{table}
