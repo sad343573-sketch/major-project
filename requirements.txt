@@ -1,0 +1,10 @@
+torch
+torchvision
+transformers
+ultralytics
+opencv-python
+pillow
+numpy
+tqdm
+scipy
+pandas

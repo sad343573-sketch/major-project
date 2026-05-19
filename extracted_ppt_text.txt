@@ -1,0 +1,432 @@
+Event / Meeting Title, Venue, Date  
+Presenter Name, Designation
+Capture audience interest 
+using a suitable background picture
+   
+Image Captioning Using Attention Mechanism
+Combined with Knowledge Graphs
+   
+ 
+Major Project – II (IT899) Course
+IT Department, NITK Surathkal, 25th February 2026
+ABHIJIT SAHOO (242IT001), P.G. (M.Tech.) Student
+Department of Information Technology, NITK Surathkal
+1
+
+Flow of Contents
+2
+▪
+Introduction
+▪
+Motivation
+▪
+Literature Review
+▪
+Problem Statement
+▪
+Objectives
+▪
+Dataset
+▪
+Example
+▪
+Research Methodology
+▪
+Preprocessing
+▪
+Model Architecture
+▪
+Work Done
+▪
+Results
+▪
+Conclusions
+▪
+References
+
+Introduction
+●
+Automatic generation of natural language descriptions for digital images.
+●
+Fusion: Bridges Computer Vision (image understanding) and Natural Language Processing (text 
+generation).
+●
+Applications: Accessibility (visual impairment), content indexing, human-robot interaction, 
+autonomous driving.
+●
+Traditional Approach: Encoder-Decoder architecture (CNN for image encoding, RNN/Transformer for 
+caption decoding)
+3
+
+Motivation
+●
+Current Limitations: Conventional models excel at object detection but struggle with semantic 
+reasoning and commonsense inference.
+●
+Semantic Poverty: Generic descriptions (e.g., "person on street") due to lack of specific 
+object-relationship understanding (e.g., "man repairing a car").
+●
+Lack of Common Sense: Inability to infer broader context (e.g., "birthday party" from cake/candles).
+●
+Spatial Inaccuracies: Difficulty in correctly describing object locations relative to each other (e.g., 
+prepositions like "above," "behind").
+4
+
+Literature Review
+Attention Breakthrough: Visual attention (e.g., "Show, Attend and Tell") significantly improved relevance 
+by dynamically focusing on image regions.
+Relational Reasoning:
+●
+Scene Graphs: Efforts to explicitly model object inter-relations (e.g., GCNs, SGAE).
+●
+Transformers: Adoption of self-attention for long-range dependencies, often enhanced with KGs (e.g., 
+"Image captioning with transformer and knowledge graph").
+Commonsense Integration: Querying external KGs like ConceptNet to enrich semantic understanding (e.g., 
+"Improving Image Captioning by Leveraging Knowledge Graphs").
+Identified Gap: While semantic and relational understanding improved, explicit and structured spatial 
+reasoning often remained implicit or less granular.
+5
+
+Literature Review
+2
+•
+Attention mechanisms consistently improve captioning accuracy (BLEU, etc).
+•
+Knowledge Graphs enrich captions but must be pruned to avoid redundancy.
+•
+Backbone networks significantly influence trade-offs: MobileNet show promise for efficiency.
+•
+Transformers dominate performance, but their compute requirements make them unsuitable 
+for small devices.
+•
+Research gap: There is little focus on designing lightweight captioning systems for edge 
+devices, leaving room for improvement.
+
+Problem Statement
+●
+Current image captioning computing models lack accuracy as well as semantic depth in generating 
+efficient descriptive captions.
+●
+The problem is to develop an image captioning system that generates highly efficient and descriptive 
+and semantic rich captions to a greater extent possible than the earlier existing captions.
+7
+
+Objectives
+●
+To carry out a qualitative analysis of the generated captions in order to demonstrate the advantages of 
+added descriptive detail, semantic correctness, and commonsense reasoning over baseline models.
+●
+To create an end-to-end image captioning pipeline made up of an attention mechanism combined 
+with a dynamic, image-conditioned knowledge graph in a bid to model object relationships explicitly.
+●
+To successfully integrate the ConceptNet commonsense knowledge base into the pipeline to enrich 
+the image-specific graph with external commonsense knowledge and thereby fill the semantic gap.
+8
+
+Dataset
+Flickr8k
+●
+Total Images - around 8000..
+●
+Each image paired with 5 captions.
+●
+Images depict various everyday scenes, including people, animals, objects, and actions.
+●
+Images are generally of moderate resolution.
+Dataset characteristics: Multi-object, 5 captions per image.
+Why these datasets?
+●
+Both provide diverse captions per image, helping evaluate fluency and richness.
+●
+Collected and published by Stanford University.
+●
+Purpose: A benchmark dataset primarily used for image captioning and image-text matching tasks. It's 
+designed to facilitate research in connecting vision and language.
+●
+Standard benchmarks for image captioning, enabling comparison with prior work.
+9
+
+Research Methodology
+Input
+●
+Raw image with 5 related captions.
+Processes
+●
+Object Detection: Detect objects and assign bounding boxes.
+●
+Attention Selection: Choose main object and top-3 related objects.
+●
+Knowledge Graph Construction: Enrich selected objects with semantic relations from ConceptNet.
+●
+Feature Fusion: Combine visual features with KG embeddings.
+●
+Caption Generation: Transformer decoder generates caption sequentially, one word at a time.
+Output
+●
+A natural language caption describing the image.
+●
+Example: “A child is playing lawn tennis.”
+10
+
+Research Methodology
+  Visual Feature & Object Extraction:
+●
+Global Features: CNN extracts overall image context.
+●
+Object Detection: YOLOv5 identifies objects, bounding boxes (x,y,w,h), and class labels.
+      Attention-Guided Salient Object Selection:
+●
+Purpose: Filters detected objects to retain only those most relevant for captioning.
+●
+Mechanism: Attention module assigns weights to each object based on global context; top-scoring 
+objects are selected.
+11
+
+Research Methodology
+The Innovation: Building a multi-relational graph from salient objects, encoding both semantic and spatial 
+relationships.
+Components:
+●
+Nodes: Salient objects.
+●
+Edges (Dual-Nature):
+○
+Semantic Edges: Conceptual relationships (e.g., "man-riding-bicycle"), enriched via ConceptNet 
+queries (e.g., "person-playing-guitar").
+○
+Spatial Edges (Novelty): Explicit geometric relations derived from bounding box coordinates (e.g., 
+above, below, left_of, inside). Addresses positional accuracy.
+Outcome: A rich, structured scene representation that captures what is happening and where it is 
+happening.
+12
+
+Research Methodology
+13
+
+Overall System Architecture
+14
+
+Internal Architecture
+15
+
+Internal Architecture
+16
+
+Overall System Architecture
+17
+
+Preprocessing
+Image Preprocessing
+●
+Resize images (3*224*224).
+●
+Feature extraction using YOLO.
+Text Preprocessing
+●
+Tokenization, padding, vocabulary construction.
+●
+Word embeddings (ConceptNet embeddings).
+●
+Convert all text to lowercase, remove punctuation.
+●
+Tokenize captions and map words to vocabulary indices.
+●
+Build vocabulary of frequent words (e.g., top 10k).
+Graph Construction
+●
+Extract main object + top-3 related objects.
+●
+Build edges: Rel(M–M), Rel(M–A), Rel(A–A).
+●
+Enrich with ConceptNet relations (IsA, PartOf, UsedFor).
+18
+
+Work Done
+Region-Level Visual Feature Extraction
+●
+Input image I ∈ ℝ^(3×224×224)
+●
+YOLOv8 detects N objects
+●
+Each object → bounding box + feature vector
+●
+Region feature matrix:
+○
+R ∈ ℝ^(N × D),
+○
+where, N = number of detected objects
+ 
+   D = feature dimension
+Text Encoding (BERT)
+●
+Each word has contextual embedding
+●
+Bidirectional attention inside BERT
+19
+
+Work Done
+Cross-Modal Attention
+●
+Q = T W_Q
+●
+K = R W_K
+●
+V = R W_V
+●
+Attention(Q,K,V) = softmax(QKᵀ / √d) V
+●
+Output:
+○
+F ∈ ℝ^(T × 768)
+○
+Each word attends to object regions.
+Multi-Head Attention
+●
+Instead of single attention map, Multiple attention heads learn:
+○
+Different object relationships
+○
+Spatial dependencies
+○
+Action-object associations
+●
+Then concatenated and projected.
+20
+
+Work Done
+Transformer Decoder Architecture
+●
+Masked Self-Attention
+●
+Cross-Attention over fused features
+●
+Feed Forward Network
+●
+Linear → Softmax → Vocabulary prediction
+○
+Vocabulary size = 30,522
+Training Phase
+●
+Ground truth caption
+●
+Cross-Entropy Loss:
+○
+L = − Σ log P(y_t)
+●
+Backpropagation updates:
+○
+Fusion layers
+○
+Decoder layers
+21
+
+Work Done
+Inference Process
+●
+Autoregressive Caption Generation
+○
+Start with [CLS]
+○
+Predict next token
+○
+Append token
+○
+Repeat until [SEP]
+Training Performance
+●
+Initial Loss: 1.3515
+●
+Final Loss: 0.1973
+22
+
+Results
+23
+Output
+●
+The algorithm generates a novel_caption by intelligently appending or integrating the missing object 
+information (e.g., "A person is on a field. A dog and a frisbee are also visible.").
+●
+This pipeline leverages the fluency of knowledge graph with attention mechanism by using the factual, 
+grounded data from YOLO.
+
+Results
+24
+BASELINE:   a woman in a red jacket skiing down a 
+hill
+NOVEL (KGC): person is above skis
+
+Results
+25
+Iteration
+BLEU-1
+BLEU-4
+1
+0.0384
+0.0061
+2
+0.0952
+0.0157
+3
+0.0537
+0.0112
+4
+0.0431
+0.0081
+5
+0.0065
+0.0012
+
+Results
+26
+
+Conclusions
+▪
+The effectiveness of Yolo-Transformer architectures combined with visual attention in generating 
+contextually relevant captions.
+▪
+Insight: Attention mechanisms successfully highlight salient image regions, contributing to focused 
+and descriptive word generation, particularly when trained end-to-end on the dataset.
+▪
+Limitation: Performance is highly dependent on the training data size and diversity; generalization to 
+novel objects or complex scenes outside the training distribution is challenging. Requires substantial 
+training time and careful hyperparameter tuning.
+27
+
+Conclusions
+▪
+The integration of explicit object detection (YOLOv8) provided a mechanism for semantic grounding, 
+effectively improving the factual accuracy and specificity of captions by incorporating overlooked or 
+underspecified objects.
+▪
+Efficiency: This pipeline offers a highly efficient  approach for practical applications, benefiting from 
+the pre-trained knowledge of its constituent models.
+▪
+Insight: A simple rule-based refinement, despite its simplicity, can yield noticeable improvements in 
+grounding, suggesting that even basic integration strategies are valuable.
+28
+
+▪
+Wajid, M.S., Terashima-Marin, H., Najafirad, P., Wajid, M.A.: Deep learning and knowledge graph for 
+image/video captioning: a review of datasets, evaluation metrics, and methods.
+Eng. Rep. 6(1), e12785 (2024)
+▪
+Yao, Ting, Yingwei Pan, Yehao Li, and Tao Mei. “Exploring Visual Relationship for Image Captioning.” 
+Proceedings of the European Conference on Computer Vision (ECCV), 2018.
+▪
+Yang, Xu, Kaihua Tang, Hanwang Zhang, and Jianfei Cai. “Auto-Encoding Scene Graphs for Image 
+Captioning.” Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition 
+(CVPR), 2019.
+▪
+Zhang, Yu, Xinyu Shi, Siya Mi, and Xu Yang. “Image captioning with transformer and knowledge 
+graph.” Pattern Recognition Letters, 2021.
+▪
+Herdade, Simao, Armin Kappeler, Kofi Boakye, and Joao Soares. “Image Captioning: Transforming 
+Objects into Words.” Advances in Neural Information Processing Systems (NeurIPS), 2019.
+▪
+Zhou, Yimin, Yiwei Sun, and Vasant Honavar. “Improving Image Captioning by Leveraging Knowledge 
+Graphs.” arXiv preprint arXiv:1901.08942, 2019.
+References
+29
+Thank You.
+
+30

@@ -1,0 +1,18 @@
+# Image Captioning with Knowledge Graph
+- [ ] Planning
+  - [x] Review dataset and paper details
+  - [x] Write implementation plan and choose libraries
+  - [/] Request user approval for plan
+- [ ] Execution
+  - [ ] Set up Python environment and install dependencies
+  - [ ] Implement object detection (YOLO)
+  - [ ] Implement Attention mechanism to select Main Objects and Att Objects
+  - [ ] Implement extraction of features from cropped YOLO segments
+  - [ ] Implement Knowledge Graph construction using ConceptNet (assertions.csv)
+  - [ ] Implement Transfomer Encoder for Textual Embeddings
+  - [ ] Implement multimodal combining and caption generation model
+  - [ ] Write training and evaluation loop
+  - [ ] Add visualization/printing tools as requested by user (e.g. printing number of objects, vectors)
+- [ ] Verification
+  - [ ] Check if code compiles and runs a sanity check on a few examples
+  - [ ] Generate output on demo images

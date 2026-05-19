@@ -1,0 +1,96 @@
+\chapter{Methodology}
+\label{methodology}
+
+This chapter details the proposed Spatio-Semantic Knowledge Graph Captioner (SS-KGC), an advanced image captioning framework designed to bridge the gap between low-level visual perception and high-level semantic reasoning. Unlike conventional models that rely on global image features or simple region-level detection, the SS-KGC architecture integrates a dynamic, image-conditioned knowledge graph enriched with external commonsense knowledge from ConceptNet. The methodology is structured into five primary phases: object detection and region-level feature extraction, spatio-semantic knowledge graph construction, contextual knowledge encoding, dual-attention cross-modal fusion, and autoregressive caption generation.
+
+\section{Phase 1: Region-Level Feature Extraction and Salient Object Identification}
+
+The initial stage of the pipeline focuses on identifying and extracting localized visual information. Given an input image $I$, we employ a state-of-the-art YOLOv8 detector to identify salient objects and their corresponding bounding box coordinates.
+
+\subsection{Object Detection and Salience Selection}
+For an image $I \in \mathbb{R}^{3 \times 224 \times 224}$, the YOLOv8 model produces a set of bounding boxes $B = \{b_1, b_2, \dots, b_N\}$ and associated class labels $L = \{l_1, l_2, \dots, l_N\}$. To ensure the model focuses on the most descriptive elements, we perform a salience selection process. We identify a \textit{Main Object} ($M$) based on the largest bounding box area and select the top $K$ \textit{Attribute Objects} ($A_k$) based on their confidence scores and proximity to the main object. In our implementation, $K=3$.
+
+\subsection{Visual Feature Extraction}
+For each detected object region $R_i$ defined by $b_i$, we extract high-dimensional visual features using a pre-trained ResNet-50 backbone. The final global pooling layer provides a feature vector $v_i \in \mathbb{R}^{2048}$. The set of visual features for the selected salient objects is represented as:
+\[
+V = \{v_M, v_{A_1}, \dots, v_{A_K}\} \in \mathbb{R}^{(K+1) \times 2048}
+\]
+These vectors are subsequently projected into a common embedding space of dimension $d_{model} = 768$ using a linear transformation:
+\[
+V_{proj} = V W_{vis} + b_{vis}
+\]
+
+\section{Phase 2: Spatio-Semantic Knowledge Graph Construction}
+
+The core novelty of this work lies in the construction of an image-specific Spatio-Semantic Knowledge Graph (SS-KG). This graph serves as a structured intermediate representation that captures both the explicit objects present in the scene and their latent semantic relationships.
+
+\subsection{Knowledge Retrieval from ConceptNet}
+For the identified labels $\{l_M, l_{A_1}, \dots, l_{A_K}\}$, we query a localized SQLite version of the ConceptNet 5.7 commonsense knowledge base. We retrieve triadic relations $(s, p, o)$ where $s$ and $o$ are entities and $p$ is a predicate (e.g., \textit{UsedFor}, \textit{AtLocation}, \textit{CapableOf}). We construct relations between the main object and attribute objects, as well as between attribute objects themselves.
+
+\subsection{Graph Fact Formulation}
+The graph is formalized as a set of textual facts $\mathcal{F}$. For each retrieved relation, we generate a natural language keyword sequence:
+\[
+\mathcal{F} = \{ \text{label}_i \oplus \text{predicate}_{ij} \oplus \text{label}_j \}
+\]
+where $\oplus$ denotes string concatenation. This process transforms the abstract graph structure into a sequence of semantically rich descriptors that can be processed by language models.
+
+\section{Phase 3: Contextual Knowledge Encoding}
+
+To transform the discrete graph facts $\mathcal{F}$ into continuous vector representations, we utilize a pre-trained BERT (Bidirectional Encoder Representations from Transformers) model.
+
+The sequence of graph facts is tokenized and passed through the BERT encoder:
+\[
+K_{mem} = \text{BERT}(\mathcal{F})
+\]
+where $K_{mem} \in \mathbb{R}^{L_{kg} \times 768}$ represents the contextualized knowledge embeddings. By using BERT, the model captures the nuances of the relations retrieved from ConceptNet, ensuring that the semantic context of the scene is preserved in the embedding space.
+
+\section{Phase 4: Dual-Attention Cross-Modal Fusion}
+
+To effectively integrate the visual features $V_{proj}$ with the semantic knowledge $K_{mem}$, we propose a Dual-Attention Fusion (DAF) mechanism. Unlike standard cross-attention, DAF allows for bidirectional information flow between the vision and knowledge modalities.
+
+\subsection{Symmetric Cross-Attention}
+The DAF module consists of two parallel multi-head attention (MHA) layers:
+\begin{enumerate}
+    \item \textbf{Vision-to-Knowledge Attention:} The visual features attend to the knowledge embeddings to enrich spatial regions with semantic context.
+    \[
+    V_{refined} = \text{MHA}(V_{proj}, K_{mem}, K_{mem})
+    \]
+    \item \textbf{Knowledge-to-Vision Attention:} The knowledge embeddings attend to the visual features to ground abstract concepts in specific image regions.
+    \[
+    K_{refined} = \text{MHA}(K_{mem}, V_{proj}, V_{proj})
+    \]
+\end{enumerate}
+
+\subsection{Memory Bank Construction}
+The refined features are normalized and combined to form the final multi-modal memory bank $\mathcal{M}$:
+\[
+\mathcal{M} = \text{Concat}(\text{LayerNorm}(V_{proj} + V_{refined}), \text{LayerNorm}(K_{mem} + K_{refined}))
+\]
+This memory bank contains a unified representation where every visual region is semantic-aware and every semantic concept is visually grounded.
+
+\section{Phase 5: Transformer-based Caption Generation}
+
+The final stage of the methodology involves an autoregressive Transformer Decoder that generates the image caption token by token.
+
+\subsection{Decoder Architecture}
+The decoder consists of $N=6$ identical layers, each containing a masked self-attention sub-layer, a cross-attention sub-layer (attending to $\mathcal{M}$), and a position-wise feed-forward network. 
+
+At each timestep $t$, the decoder takes the previously generated tokens $y_{<t}$ and produces the probability distribution for the next token $y_t$:
+\[
+P(y_t | y_{<t}, I) = \text{softmax}(\text{Linear}(\text{Decoder}(y_{<t}, \mathcal{M})))
+\]
+
+\subsection{Training and Optimization}
+The model is trained using the Cross-Entropy Loss over the Flickr8k dataset. To improve stability, we utilize teacher forcing during the training phase. The loss function is defined as:
+\[
+\mathcal{L}(\theta) = -\sum_{t=1}^{T} \log P(y_t^* | y_{<t}^*, I; \theta)
+\]
+where $y^*$ represents the ground-truth caption tokens and $\theta$ denotes the trainable parameters of the fusion and decoder modules.
+
+\section{Summary of Novelty}
+The SS-KGC methodology introduces three significant advancements over baseline region-aware models:
+\begin{enumerate}
+    \item \textbf{Dynamic Knowledge Integration:} The use of ConceptNet allows the model to infer relationships not explicitly visible in the pixels (e.g., "dog" is "CapableOf" "barking").
+    \item \textbf{Structured Spatial Reasoning:} By explicitly identifying main and attribute objects, the model maintains a hierarchical understanding of the scene.
+    \item \textbf{Bidirectional Fusion:} The Dual-Attention mechanism ensures that neither modality dominates, but rather they co-evolve into a grounded semantic representation.
+\end{enumerate}
